@@ -1,0 +1,3 @@
+group	replicates	classified_mean_pct	classified_min_pct	classified_max_pct	shannon_median	expected_genera_share_pct	expected_genera_detected	expected_genera_total	mae_pp
+EVEN	5	83.7624	83.6249	83.9071	2.0347	99.2503	8	8	4.2958
+LOG	5	87.9981	87.9092	88.0850	0.3131	99.7827	6	8	0.9501
