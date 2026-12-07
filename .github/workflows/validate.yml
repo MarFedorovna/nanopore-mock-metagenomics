@@ -1,0 +1,19 @@
+name: Validate repository
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check Bash syntax
+        run: bash -n config.sh && bash -n run_all.sh && for script in scripts/*.sh; do bash -n "$script"; done
+      - name: Validate committed tables and generated results
+        run: python scripts/parse_results.py --check
